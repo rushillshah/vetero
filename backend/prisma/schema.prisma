@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  MEMBER
+}
+
+model User {
+  id                  String              @id @default(uuid())
+  email               String              @unique
+  passwordHash        String
+  role                UserRole
+  companyId           String?
+  assignedTrainingIds String[]
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  company          Company?           @relation(fields: [companyId], references: [id])
+  trainingAttempts TrainingAttempt[]
+  uploadedFiles    UploadedFile[]
+  trainingModules  TrainingModule[]
+  refreshTokens    RefreshToken[]
+
+  @@index([email])
+  @@index([companyId])
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  adminId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users User[]
+
+  @@index([name])
+}
+
+model UploadedFile {
+  id         String   @id @default(uuid())
+  name       String
+  content    String   @db.Text // Base64 or URL
+  mimeType   String
+  adminId    String
+  uploadedAt DateTime @default(now())
+
+  admin           User             @relation(fields: [adminId], references: [id])
+  trainingModules TrainingModule[]
+
+  @@index([adminId])
+}
+
+model TrainingModule {
+  id                          String   @id @default(uuid())
+  name                        String
+  fileId                      String
+  adminPrompt                 String   @db.Text
+  evaluationCriteria          String?  @db.Text
+  agentInitiatesConversation  Boolean  @default(false)
+  initialSentimentLevel       Int      @default(0)
+  showSentimentBar            Boolean  @default(false)
+  adminId                     String
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+
+  file             UploadedFile      @relation(fields: [fileId], references: [id])
+  admin            User              @relation(fields: [adminId], references: [id])
+  trainingAttempts TrainingAttempt[]
+
+  @@index([adminId])
+  @@index([fileId])
+}
+
+model TrainingAttempt {
+  id                 String   @id @default(uuid())
+  userId             String
+  moduleId           String
+  messages           Json     // Array of ChatMessage objects
+  evaluationMetrics  Json     // AIEvaluationMetrics object
+  feedbackScores     Json     // FeedbackScores object
+  timestamp          DateTime @default(now())
+
+  user   User           @relation(fields: [userId], references: [id])
+  module TrainingModule @relation(fields: [moduleId], references: [id])
+
+  @@index([userId])
+  @@index([moduleId])
+  @@index([timestamp])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+}

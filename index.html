@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Vetero - Train Your Team with Realistic AI Voice Simulations"
+    />
+    <link rel="apple-touch-icon" href="./logo192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <title>Vetero - AI Training Simulations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-base': '#e2e8f0', // Slate 200 (UPDATED)
+              'brand-surface': '#ffffff', 
+              'brand-surface-alt': '#f8fafc', // Slate 50
+              'brand-panel': 'rgba(255, 255, 255, 0.65)', // Maintained for glass panels
+              
+              'brand-accent': '#2563eb', // Electric Blue (blue-600)
+              'brand-accent-hover': '#1d4ed8', // Blue-700
+              'brand-accent-dark': '#1e40af', // Blue-800
+              'brand-accent-light': '#60a5fa', // Blue-400 (for gradients)
+
+              'brand-secondary': '#475569', // Slate-600
+              'brand-secondary-hover': '#334155', // Slate-700
+              
+              'brand-text': '#111827', // Slate-900 (darker for Satoshi)
+              'brand-text-medium': '#374151', // Slate-700
+              'brand-text-light': '#6b7280', // Slate-500 
+
+              'brand-danger': '#dc2626', 
+              'brand-success': '#16a34a',
+              'brand-warning': '#f59e0b',
+
+              // Overrides for existing components
+              primary: 'var(--color-brand-accent)',
+              'primary-hover': 'var(--color-brand-accent-hover)',
+              'primary-dark': 'var(--color-brand-accent-dark)',
+              secondary: 'var(--color-brand-secondary)',
+              'secondary-hover': 'var(--color-brand-secondary-hover)',
+              neutral: {
+                light: 'var(--color-brand-surface-alt)', 
+                medium: 'var(--color-brand-text-light)', 
+                dark: 'var(--color-brand-text-medium)',   
+                darker: 'var(--color-brand-text)' 
+              },
+            },
+            fontFamily: {
+              sans: ['Satoshi', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Segoe UI Symbol"', '"Noto Color Emoji"'],
+              heading: ['Satoshi', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Segoe UI Symbol"', '"Noto Color Emoji"'],
+            },
+            boxShadow: {
+              'glow-accent': '0 0 15px 3px rgba(37, 99, 235, 0.3)', 
+              'glow-accent-lg': '0 0 25px 6px rgba(37, 99, 235, 0.25)',
+            },
+            borderRadius: {
+              'xl': '0.75rem',
+              '2xl': '1rem',
+              'glass': '0.85rem',
+            },
+            animation: {
+              'subtle-pulse': 'subtlePulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite', // Slower ping
+            },
+            keyframes: {
+              subtlePulse: {
+                '0%, 100%': { opacity: 1 },
+                '50%': { opacity: .7 },
+              },
+              ping: { // Ensure standard ping is available if needed
+                '75%, 100%': {
+                  transform: 'scale(1.5)', // Adjusted scale for visibility
+                  opacity: '0',
+                },
+              },
+            }
+          }
+        },
+        corePlugins: {
+          preflight: true,
+        },
+        plugins: [
+          function({ addBase, theme }) {
+            addBase({
+              ':root': {
+                '--color-brand-accent': theme('colors.brand-accent'),
+                '--color-brand-accent-hover': theme('colors.brand-accent-hover'),
+                '--color-brand-accent-dark': theme('colors.brand-accent-dark'),
+                '--color-brand-secondary': theme('colors.brand-secondary'),
+                '--color-brand-secondary-hover': theme('colors.brand-secondary-hover'),
+                '--color-brand-surface-alt': theme('colors.brand-surface-alt'),
+                '--color-brand-text-light': theme('colors.brand-text-light'),
+                '--color-brand-text-medium': theme('colors.brand-text-medium'),
+                '--color-brand-text': theme('colors.brand-text'),
+              }
+            });
+          }
+        ]
+      }
+    </script>
+<style>
+  body {
+    font-family: 'Satoshi', sans-serif; /* Ensure Satoshi is primary */
+    /* background-color is now handled by Tailwind's bg-brand-base on body tag */
+    color: #111827; /* brand-text */
+  }
+  /* More pronounced glassmorphism attempt */
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.65); 
+    /* For true blur, uncomment and ensure your build process supports backdrop-filter */
+    /* @supports (backdrop-filter: blur(10px)) { background-color: rgba(255, 255, 255, 0.65); backdrop-filter: blur(12px); } */
+    border: 1px solid rgba(226, 232, 240, 0.4); /* Slate 200 with opacity */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.6.2",
+    "@google/genai": "https://esm.sh/@google/genai@^1.5.1",
+    "@heroicons/react/": "https://esm.sh/@heroicons/react@^2.2.0/"
+  }
+}
+</script>
+    <script defer src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.5.0/mammoth.browser.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script> 
+      document.addEventListener('DOMContentLoaded', function() {
+        if (typeof pdfjsLib !== 'undefined') {
+          try {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          } catch (e) {
+            console.error("CRITICAL FAILURE: Error configuring PDF.js worker (v3.11.174). PDF processing may fail. Error:", e);
+          }
+        } else {
+          console.error("CRITICAL FAILURE: The external PDF.js library (pdf.min.js v3.11.174) did not load. PDF processing functionality will be broken.");
+        }
+        if (typeof mammoth === 'undefined') {
+            console.error("CRITICAL FAILURE: The external mammoth.js library did not load. DOCX processing functionality will be broken.");
+        }
+      });
+    </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-base text-brand-text antialiased"> {/* Added antialiased for smoother fonts */}
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="text/babel" data-presets="env,react,typescript" data-type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

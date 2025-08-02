@@ -1,0 +1,8 @@
+{
+  "name": "Vetero",
+  "description": "Vetero: AI-powered voice simulation platform for realistic team training and skill development using your existing documentation.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "prompt": ""
+}
